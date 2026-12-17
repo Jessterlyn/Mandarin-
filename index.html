@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Belajar Mandarin</title>
+<meta name="claude:search" content="Web belajar bahasa Mandarin. Pengguna memasukkan kosakata baru (hanzi, pinyin, arti) per pelajaran buku, lalu aplikasi membuat teks bacaan Mandarin dari kosakata itu dengan pinyin dan terjemahan Indonesia. Tampilan sederhana, mirip aplikasi catatan atau flashcard.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f4f5fa;--card:#ffffff;--tx:#17182a;--mut:#6c6f85;--ac:#e0402f;--ac2:#f59e0b;--acbg:#fff0ec;--bd:#e7e8f1;--mk:#ffe9a8;--sh:0 1px 2px rgba(23,24,42,.05),0 8px 24px rgba(23,24,42,.06);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e0f1a;--card:#181a29;--tx:#eef0fb;--mut:#9b9fb8;--ac:#ff6b57;--ac2:#fbbf24;--acbg:#2b1a1d;--bd:#262840;--mk:#5b4a12;--sh:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e0f1a;--card:#181a29;--tx:#eef0fb;--mut:#9b9fb8;--ac:#ff6b57;--ac2:#fbbf24;--acbg:#2b1a1d;--bd:#262840;--mk:#5b4a12;--sh:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 "Inter",system-ui,-apple-system,"Segoe UI","Noto Sans SC",sans-serif;-webkit-font-smoothing:antialiased}
+.hero{background:linear-gradient(135deg,#e0402f 0%,#f59e0b 100%);color:#fff;padding:28px 20px 56px;border-radius:0 0 28px 28px}
+.hero div{max-width:720px;margin:0 auto}
+.hero h1{margin:0;font-size:26px;letter-spacing:-.02em}
+.hero p{margin:4px 0 0;opacity:.9;font-size:14px}
+main{max-width:720px;margin:-36px auto 0;padding:0 16px 110px}
+h2{font-size:17px;margin:0 0 10px;letter-spacing:-.01em}
+.tabs{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:20;display:flex;gap:4px;padding:6px;background:var(--card);border:1px solid var(--bd);border-radius:22px;box-shadow:0 10px 30px rgba(23,24,42,.18);width:min(92vw,420px)}
+.tabs button{flex:1;border:0;background:transparent;color:var(--mut);padding:9px 6px;border-radius:16px;font-size:13px;font-weight:600;line-height:1.2;display:flex;flex-direction:column;align-items:center;gap:2px}
+.tabs button span{font-size:18px}
+.tabs button.on{background:var(--acbg);color:var(--ac)}
+button,input,textarea,select{font:inherit;color:inherit}
+button{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px 16px;cursor:pointer;transition:transform .08s,opacity .15s}
+button:active{transform:scale(.97)}
+button:disabled{opacity:.55}
+button.pri{background:linear-gradient(135deg,var(--ac),#f2733a);color:#fff;border:0;font-weight:600;box-shadow:0 4px 14px rgba(224,64,47,.3)}
+button.sm{padding:5px 11px;font-size:13px;border-radius:10px}
+button.sm.on{background:var(--acbg);color:var(--ac);border-color:transparent;font-weight:600}
+input,textarea,select{width:100%;background:var(--bg);border:1.5px solid transparent;border-radius:12px;padding:11px 13px;outline:0;transition:border-color .15s,background .15s}
+input:focus,textarea:focus,select:focus{border-color:var(--ac);background:var(--card)}
+textarea{min-height:130px;resize:vertical}
+.card{background:var(--card);border-radius:20px;padding:18px;margin-bottom:14px;box-shadow:var(--sh)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.mut{color:var(--mut);font-size:14px}
+.hz{font-size:22px;font-weight:600}
+.w{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-top:1px solid var(--bd)}
+.w:first-of-type{border-top:0}
+.chip{display:inline-flex;gap:8px;align-items:center;padding:8px 14px;background:var(--bg);border:1.5px solid transparent;border-radius:999px;margin:0 6px 8px 0;cursor:pointer;font-size:14px}
+.chip.on{background:var(--acbg);border-color:var(--ac);color:var(--ac);font-weight:600}
+.chip input{width:auto;accent-color:var(--ac)}
+.read .zh{font-size:24px;line-height:1.9;margin:0;font-weight:500}
+.read .py{color:var(--ac);margin:0;font-size:15px}
+.read .id{color:var(--mut);margin:2px 0 0;font-size:15px}
+.read .blk{margin-bottom:18px;padding-bottom:16px;border-bottom:1px dashed var(--bd)}
+.read .blk:last-child{border-bottom:0}
+mark{background:var(--mk);color:inherit;border-radius:6px;padding:1px 3px}
+.hide-py .py,.hide-id .id{display:none}
+.err{color:var(--ac)}
+mark.ex{background:transparent;border-bottom:3px solid #3b82f6;border-radius:0;padding:0 1px}
+.xbox{background:var(--bg);border-radius:14px;padding:12px 14px;margin-top:6px}.xbox h2{font-size:15px}.xi{padding:4px 0}
+.tbl{overflow-x:auto}
+.g{display:grid;gap:8px;grid-template-columns:1fr}
+.g label{font-size:13px;color:var(--mut);font-weight:600;display:block;margin:0 0 3px 2px}
+@media(min-width:560px){.g3{grid-template-columns:1fr 1fr 1.3fr}.gl{grid-template-columns:1.4fr .6fr 2fr}}
+details{margin-top:12px}summary{cursor:pointer;color:var(--mut);font-size:14px}
+</style>
+</head>
+<body>
+<header class="hero"><div><h1>学中文 · Belajar Mandarin</h1><p>Catat kosakata, lalu baca teks dari kata-katamu sendiri.</p></div></header>
+<main>
+<div class="tabs">
+<button id="t1" class="on"><span>📚</span>Kosakata</button>
+<button id="t2"><span>✨</span>Bacaan</button>
+<button id="t3"><span>🔖</span>Tersimpan</button>
+</div>
+
+<section id="p1">
+<div class="card">
+<h2>Bab baru</h2>
+<div class="g gl">
+<div><label for="lbook">Nama buku</label><input id="lbook" placeholder="mis. Hanyu Jiaocheng 1"></div>
+<div><label for="lnum">Nomor bab</label><input id="lnum" inputmode="numeric" placeholder="1"></div>
+<div><label for="ltitle">Judul bab</label><input id="ltitle" placeholder="mis. 你好"></div>
+</div>
+<div class="row" style="margin-top:10px"><button class="pri" id="addL">Tambah bab</button><span class="mut" id="lmsg"></span></div>
+</div>
+<div class="card">
+<h2>Tambah kosakata</h2>
+<label class="mut" for="lsel">Masuk ke bab</label>
+<select id="lsel" style="margin:3px 0 10px"></select>
+<div class="g g3">
+<div><label for="wzh">Hanzi</label><input id="wzh" placeholder="你好" lang="zh"></div>
+<div><label for="wpy">Pinyin</label><input id="wpy" placeholder="ketik ni3 hao3 → nǐ hǎo" autocapitalize="off"></div>
+<div><label for="wid">Arti</label><input id="wid" placeholder="halo"></div>
+</div>
+<div class="row" style="margin-top:10px"><button class="pri" id="addOne">Tambah kata</button><span class="mut" id="msg"></span></div>
+<details><summary>Tempel banyak kata sekaligus</summary>
+<textarea id="bulk" style="margin-top:8px" placeholder="Satu kata per baris, pisahkan dengan | :&#10;你好 | nǐ hǎo | halo"></textarea>
+<button class="pri" id="addW" style="margin-top:8px">Simpan semua</button>
+</details>
+</div>
+<div id="lessons"></div>
+</section>
+
+<section id="p2" hidden>
+<div class="card">
+<h2>1. Pilih bab</h2>
+<div id="pick"></div>
+<h2 style="margin-top:10px">2. Pengaturan</h2>
+<div class="row">
+<select id="lvl" style="flex:1"><option value="sangat sederhana, kalimat pendek">Sangat sederhana</option><option value="sederhana, kalimat pendek sampai sedang" selected>Sederhana</option><option value="menengah, boleh ada kalimat majemuk">Menengah</option></select>
+<select id="len" style="flex:1"><option value="4-5 kalimat">Pendek</option><option value="6-8 kalimat" selected>Sedang</option><option value="10-12 kalimat">Panjang</option></select>
+</div>
+<input id="topic" placeholder="Tema (opsional), mis. di pabrik, keluarga, belanja" style="margin-top:8px">
+<div class="row" style="margin-top:10px"><button class="pri" id="gen">Buat teks bacaan</button><span class="mut" id="gmsg"></span></div>
+</div>
+<div id="out"></div>
+</section>
+
+<section id="p3" hidden><div id="saved"></div></section>
+</main>
+
+<script>
+var KEY="belajar-mandarin-v1";
+var S={lessons:[],saved:[]};
+try{var raw=localStorage.getItem(KEY);if(raw){var j=JSON.parse(raw);if(j&&j.lessons)S=j;if(!S.saved)S.saved=[];}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function $(i){return document.getElementById(i);}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+var uid=function(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6);};
+var picked={};
+var cur=null;
+function ln(l){if(l.book||l.num||l.title){var c=(l.num?"Bab "+l.num:"")+(l.title?(l.num?": ":"")+l.title:"");return [l.book,c].filter(Boolean).join(" · ");}return l.name||"Bab";}
+
+function tab(n){for(var i=1;i<=3;i++){$("p"+i).hidden=i!==n;$("t"+i).className=i===n?"on":"";}
+if(n===2)renderPick();if(n===3)renderSaved();}
+$("t1").onclick=function(){tab(1)};$("t2").onclick=function(){tab(2)};$("t3").onclick=function(){tab(3)};
+
+function renderLessons(){
+var box=$("lessons");box.textContent="";
+var sel=$("lsel"),old=sel.value;sel.textContent="";
+S.lessons.forEach(function(l){var o=el("option",null,ln(l));o.value=l.id;sel.appendChild(o);});
+if(old)sel.value=old;
+if(!S.lessons.length){box.appendChild(el("p","mut","Belum ada bab. Tambahkan bab pertamamu di atas."));return;}
+S.lessons.forEach(function(l){
+var c=el("div","card");var h=el("div","row");h.style.justifyContent="space-between";
+h.appendChild(el("h2",null,ln(l)+" ("+l.words.length+")"));
+var d=el("button","sm","Hapus bab");
+d.onclick=function(){if(d.dataset.s){S.lessons=S.lessons.filter(function(x){return x.id!==l.id});save();renderLessons();}else{d.dataset.s=1;d.textContent="Yakin? Tap lagi";}};
+h.appendChild(d);c.appendChild(h);
+var t=el("div","tbl");
+l.words.forEach(function(w){
+var r=el("div","w");var a=el("div");
+var z=el("span","hz",w.zh);a.appendChild(z);a.appendChild(el("span","mut","  "+w.py));
+a.appendChild(el("div",null,w.id));r.appendChild(a);
+var x=el("button","sm","×");x.onclick=function(){l.words=l.words.filter(function(q){return q!==w});save();renderLessons();};
+r.appendChild(x);t.appendChild(r);});
+c.appendChild(t);box.appendChild(c);});
+}
+$("addL").onclick=function(){
+var bk=$("lbook").value.trim(),nm=$("lnum").value.trim(),tt=$("ltitle").value.trim();
+if(!nm&&!tt){$("lmsg").textContent="Isi nomor atau judul bab.";return;}
+var l={id:uid(),book:bk,num:nm,title:tt,words:[]};S.lessons.push(l);save();
+$("lmsg").textContent="Bab ditambahkan.";
+var k=parseInt(nm,10);$("lnum").value=isNaN(k)?"":String(k+1);$("ltitle").value="";
+renderLessons();$("lsel").value=l.id;$("wzh").focus();};
+function curL(){return S.lessons.filter(function(x){return x.id===$("lsel").value})[0];}
+var TM={a:"āáǎà",e:"ēéěè",i:"īíǐì",o:"ōóǒò",u:"ūúǔù","ü":"ǖǘǚǜ"};
+function pin(t){return t.replace(/([A-Za-zÜü:]+)([0-5])/g,function(m,s,d){
+var w=s.replace(/u:/gi,"ü").replace(/v/gi,"ü"),cap=/^[A-Z]/.test(w),low=w.toLowerCase();
+if(!/[aeiouü]/.test(low))return m;
+d=+d;if(d===0||d===5)return cap?low[0].toUpperCase()+low.slice(1):low;
+var i=low.search(/[ae]/);if(i<0){i=low.indexOf("ou");if(i<0){for(var k=low.length-1;k>=0;k--){if("iouü".indexOf(low[k])>-1){i=k;break;}}}}
+low=low.slice(0,i)+TM[low[i]][d-1]+low.slice(i+1);
+return cap?low[0].toUpperCase()+low.slice(1):low;});}
+function addOne(){
+var l=curL(),z=$("wzh").value.trim(),p=pin($("wpy").value.trim()),a=$("wid").value.trim(),m=$("msg");
+if(!l){m.textContent="Buat bab dulu.";return;}
+if(!z||!a){m.textContent="Hanzi dan arti wajib diisi.";return;}
+l.words.push({zh:z,py:p,id:a});save();
+$("wzh").value="";$("wpy").value="";$("wid").value="";
+renderLessons();m.textContent="Tersimpan: "+z;$("wzh").focus();}
+$("addOne").onclick=addOne;
+$("wzh").onkeydown=function(e){if(e.key==="Enter"){e.preventDefault();$("wpy").focus();}};
+$("wpy").onkeydown=function(e){if(e.key==="Enter"){e.preventDefault();$("wid").focus();}};
+$("wpy").oninput=function(){var v=this.value,n=pin(v);if(n!==v)this.value=n;};
+$("wid").onkeydown=function(e){if(e.key==="Enter"){e.preventDefault();addOne();}};
+(function(){var L=S.lessons[S.lessons.length-1];if(L){$("lbook").value=L.book||"";var k=parseInt(L.num,10);if(!isNaN(k))$("lnum").value=String(k+1);}})();
+$("addW").onclick=function(){
+var l=curL();
+if(!l){$("msg").textContent="Buat bab dulu.";return;}
+var n=0;
+$("bulk").value.split("\n").forEach(function(line){
+var p=line.split(/[|｜\t]/).map(function(s){return s.trim()});
+if(p[0]&&p.length>=2){l.words.push({zh:p[0],py:p.length>2?pin(p[1]):"",id:p.length>2?p.slice(2).join(" "):p[1]});n++;}});
+if(n){save();$("bulk").value="";renderLessons();}
+$("msg").textContent=n?n+" kata disimpan.":"Tidak ada baris yang valid. Pakai format hanzi | pinyin | arti.";};
+
+function renderPick(){
+var b=$("pick");b.textContent="";
+if(!S.lessons.length){b.appendChild(el("p","mut","Tambahkan kosakata dulu di tab Kosakata."));return;}
+S.lessons.forEach(function(l){
+var c=el("label","chip"+(picked[l.id]?" on":""));
+var i=el("input");i.type="checkbox";i.checked=!!picked[l.id];
+i.onchange=function(){picked[l.id]=i.checked;c.className="chip"+(i.checked?" on":"");};
+c.appendChild(i);c.appendChild(el("span",null,ln(l)+" ("+l.words.length+")"));b.appendChild(c);});
+}
+
+function esc(s){return s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");}
+function hl(p,text,words,ex){ex=ex||[];
+var ws=words.concat(ex).sort(function(a,b){return b.length-a.length});
+if(!ws.length){p.textContent=text;return;}
+var re=new RegExp("("+ws.map(esc).join("|")+")","g");
+text.split(re).forEach(function(s,i){if(i%2){p.appendChild(el("mark",words.indexOf(s)<0?"ex":null,s));}else if(s){p.appendChild(document.createTextNode(s));}});
+}
+function showReading(r,box,withSave){
+box.textContent="";
+var c=el("div","card read");
+c.appendChild(el("h2",null,r.title));
+var tg=el("div","row");tg.style.marginBottom="10px";
+var bp=el("button","sm on","Pinyin"),bi=el("button","sm on","Terjemahan");
+bp.onclick=function(){c.classList.toggle("hide-py");bp.classList.toggle("on")};
+bi.onclick=function(){c.classList.toggle("hide-id");bi.classList.toggle("on")};
+tg.appendChild(bp);tg.appendChild(bi);
+if(withSave){var sv=el("button","sm","Simpan");sv.onclick=function(){S.saved.unshift(r);S.saved=S.saved.slice(0,30);save();sv.textContent="Tersimpan";sv.disabled=true;};tg.appendChild(sv);}
+c.appendChild(tg);
+if(r.extra&&r.extra.length){var lg=el("p","mut","Garis biru = kata di luar kosakatamu, dijelaskan di bagian bawah.");lg.style.margin="0 0 12px";c.appendChild(lg);}
+var all=[];S.lessons.forEach(function(l){l.words.forEach(function(w){all.push(w.zh)})});
+var exz=(r.extra||[]).map(function(x){return x.zh});
+r.lines.forEach(function(L){var b=el("div","blk");var z=el("p","zh");hl(z,L.zh,all,exz);b.appendChild(z);b.appendChild(el("p","py",L.py));b.appendChild(el("p","id",L.id));c.appendChild(b);});
+if(r.warn)c.appendChild(el("p","err",r.warn));
+if(r.extra&&r.extra.length){var xb=el("div","xbox");xb.appendChild(el("h2",null,"Kata di luar kosakata"));r.extra.forEach(function(x){var q=el("div","xi");q.appendChild(el("span","hz",x.zh));q.appendChild(el("span","mut"," "+x.py+" · "+x.id));xb.appendChild(q);});c.appendChild(xb);}
+box.appendChild(c);
+}
+$("gen").onclick=async function(){
+var ids=Object.keys(picked).filter(function(k){return picked[k]});
+var words=[];S.lessons.forEach(function(l){if(ids.indexOf(l.id)>-1)l.words.forEach(function(w){words.push(w)})});
+var g=$("gmsg");g.className="mut";
+if(!words.length){g.textContent="Pilih minimal satu bab.";g.className="err";return;}
+var sample=null;try{sample=await claude.use("sample");}catch(e){}
+if(!sample){g.textContent="Fitur pembuat teks tidak tersedia di sini. Buka lewat akun Claude.";g.className="err";return;}
+g.textContent="Sedang membuat…";$("gen").disabled=true;
+var HZ=/[\u4e00-\u9fff]/g,vset={};
+S.lessons.forEach(function(l){l.words.forEach(function(w){(w.zh.match(HZ)||[]).forEach(function(c){vset[c]=1})})});
+var main=words.map(function(w){return w.zh+" | "+w.id}).join("\n");
+var oth=[];S.lessons.forEach(function(l){if(ids.indexOf(l.id)<0)l.words.forEach(function(w){oth.push(w.zh+" | "+w.id)})});
+function mk(fb){return "Kamu guru bahasa Mandarin untuk pelajar Indonesia. Buat satu teks bacaan Mandarin (hanzi sederhana), tingkat "+$("lvl").value+", panjang "+$("len").value+"."+($("topic").value.trim()?" Tema: "+$("topic").value.trim()+".":"")+
+"\nATURAN KETAT:\n1. Hanya boleh memakai kata dari DAFTAR UTAMA dan DAFTAR TAMBAHAN di bawah. Jangan memakai kata lain, termasuk kata umum seperti 的, 是, 我, 不, kecuali kata itu ada di daftar.\n2. Usahakan memakai semua kata di daftar utama.\n3. Hanya jika benar-benar terpaksa, boleh memakai kata di luar daftar dengan total maksimal 3 karakter hanzi berbeda. Setiap kata seperti itu WAJIB dicantumkan di field extra dengan pinyin dan arti. Lebih baik extra kosong.\n4. Judul juga hanya boleh memakai kata dari daftar. Tanda baca bebas.\n\nDAFTAR UTAMA (hanzi | arti):\n"+main+
+(oth.length?"\n\nDAFTAR TAMBAHAN:\n"+oth.slice(0,400).join("\n"):"")+(fb||"")+
+"\n\nVariasi: "+Math.random().toString(36).slice(2,6)+"\nBalas HANYA JSON tanpa markdown: {\"title\":\"judul hanzi\",\"lines\":[{\"zh\":\"kalimat hanzi\",\"py\":\"pinyin dengan tanda nada\",\"id\":\"terjemahan Indonesia\"}],\"extra\":[{\"zh\":\"kata\",\"py\":\"pinyin\",\"id\":\"arti\"}]}";}
+function check(r){var ext={},unk={};
+(r.extra||[]).forEach(function(x){(x.zh.match(HZ)||[]).forEach(function(c){ext[c]=1})});
+(r.lines.map(function(L){return L.zh}).concat([r.title])).forEach(function(t){(t.match(HZ)||[]).forEach(function(c){if(!vset[c])unk[c]=1})});
+var u=Object.keys(unk),miss=u.filter(function(c){return !ext[c]});
+return{unk:u,miss:miss,ok:u.length<=3&&!miss.length};}
+try{
+var r=null,bad=null,fb="";
+for(var t=0;t<3;t++){
+g.textContent=t?"Menyesuaikan dengan aturan kosakata…":"Sedang membuat…";
+var x=await sample.json(mk(fb));
+if(!x||!x.lines||!x.lines.length)throw new Error("format");
+x.title=String(x.title||"Teks bacaan");
+x.lines=x.lines.map(function(L){return{zh:String(L.zh||""),py:String(L.py||""),id:String(L.id||"")}});
+x.extra=(Array.isArray(x.extra)?x.extra:[]).map(function(e){return{zh:String(e.zh||""),py:String(e.py||""),id:String(e.id||"")}}).filter(function(e){return e.zh});
+r=x;bad=check(x);
+if(bad.ok)break;
+fb="\n\nPERBAIKAN: percobaan sebelumnya memakai karakter di luar daftar: "+bad.unk.join(" ")+(bad.miss.length?" (belum dicantumkan di extra: "+bad.miss.join(" ")+")":"")+". Tulis ulang dengan mengganti kata-kata itu memakai kata dari daftar. Total karakter di luar daftar maksimal 3.";}
+var unkSet={};bad.unk.forEach(function(c){unkSet[c]=1});
+r.extra=r.extra.filter(function(e){return(e.zh.match(HZ)||[]).some(function(c){return unkSet[c]})});
+if(!bad.ok)r.warn="Peringatan: teks ini masih memakai "+bad.unk.length+" karakter di luar kosakatamu ("+bad.unk.join(" ")+"), melebihi batas 3 atau belum dijelaskan. Tekan Buat teks bacaan lagi untuk hasil lain.";
+cur=r;g.textContent="";showReading(r,$("out"),true);
+}catch(e){g.textContent="Gagal membuat teks. Coba lagi.";g.className="err";}
+$("gen").disabled=false;};
+
+function renderSaved(){
+var b=$("saved");b.textContent="";
+if(!S.saved.length){b.appendChild(el("p","mut","Belum ada bacaan tersimpan."));return;}
+S.saved.forEach(function(r,i){
+var c=el("div","card");var h=el("div","row");h.style.justifyContent="space-between";
+var t=el("button",null,r.title);t.style.flex="1";t.style.textAlign="left";
+var d=el("div");
+t.onclick=function(){d.textContent="";var inner=el("div");d.appendChild(inner);showReading(r,inner,false);};
+var x=el("button","sm","Hapus");x.onclick=function(){S.saved.splice(i,1);save();renderSaved();};
+h.appendChild(t);h.appendChild(x);c.appendChild(h);c.appendChild(d);b.appendChild(c);});
+}
+renderLessons();
+</script>
+</body>
+</html>
